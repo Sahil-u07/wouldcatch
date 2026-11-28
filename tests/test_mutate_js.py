@@ -129,3 +129,10 @@ def test_ternary_condition_is_negated():
 def test_unary_minus_is_dropped():
     got = muts("const delta = -step;\n")
     assert (1, "-step", "step") in got
+
+
+def test_math_floor_ceil_swap():
+    got = muts("const pages = Math.ceil(n / size);\nconst x = Math.floor(y);\nconst z = other.floor(y);\n")
+    assert (1, "ceil", "floor") in got
+    assert (2, "floor", "ceil") in got
+    assert not any(line == 3 and orig == "floor" for line, orig, _ in got)
