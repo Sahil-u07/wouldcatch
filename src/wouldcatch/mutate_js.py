@@ -107,7 +107,7 @@ def find_mutants(path, text, lines):
                 add(node, str(int(digits) + 1))
         elif kind == "unary_expression":
             op, arg = node.child_by_field_name("operator"), node.child_by_field_name("argument")
-            if op is not None and op.type == "!" and arg is not None:
+            if op is not None and op.type in ("!", "-") and arg is not None:
                 add(node, text[char(arg.start_byte):char(arg.end_byte)])
         elif kind == "return_statement" and suffix not in TYPED:
             # In TypeScript, `return undefined` is often a type error, which ts-jest reports
