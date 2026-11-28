@@ -118,3 +118,8 @@ def test_any_all_swap():
 def test_conditional_expression_test_is_negated():
     got = muts("fee = 0 if is_member else 5\n")
     assert (1, "is_member", "not (is_member)") in got
+
+
+def test_unary_minus_is_dropped():
+    got = muts("delta = -step\n")
+    assert (1, "-step", "step") in got

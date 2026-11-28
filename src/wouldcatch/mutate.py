@@ -129,7 +129,7 @@ def find_mutants(path, text, lines):
                 add(*_span(off, node), str(not node.value))
             elif type(node.value) is int:
                 add(*_span(off, node), str(node.value + 1))
-        elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+        elif isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.Not, ast.USub)):
             a, b = _span(off, node.operand)
             add(*_span(off, node), text[a:b])
         elif isinstance(node, ast.Return) and node.value is not None:
