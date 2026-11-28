@@ -85,7 +85,7 @@ def test_typescript_generics_types_and_jsx_are_not_operators():
     got = muts(ts, path="x.ts")
     assert {(line, orig) for line, orig, _ in got} == {(2, ">")}
     tsx = "const el = <div className=\"a\">{n > 1 ? <b>x</b> : null}</div>;\n"
-    assert {orig for _, orig, _ in muts(tsx, path="x.tsx")} == {">", "1"}
+    assert {orig for _, orig, _ in muts(tsx, path="x.tsx")} == {">", "1", "n > 1"}
 
 
 def test_typescript_skips_mutants_that_would_only_be_type_errors():
@@ -119,3 +119,8 @@ def test_modulo_and_exponent():
     assert (1, "%", "*") in got
     assert (2, "**", "*") in got
     assert (3, "%=", "*=") in got
+
+
+def test_ternary_condition_is_negated():
+    got = muts("const fee = isPrime ? 0 : 5;\n")
+    assert (1, "isPrime", "!(isPrime)") in got
