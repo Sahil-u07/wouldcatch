@@ -134,6 +134,10 @@ def find_mutants(path, text, lines):
             if cond is not None and cond.type == "parenthesized_expression":
                 inner = text[char(cond.start_byte) + 1:char(cond.end_byte) - 1]
                 add(cond, f"(!({inner}))")
+        elif kind == "ternary_expression":
+            cond = node.child_by_field_name("condition")
+            if cond is not None:
+                add(cond, f"!({text[char(cond.start_byte):char(cond.end_byte)]})")
 
     seen, result = set(), []
     for m in sorted(out, key=lambda m: (m.line, m.start)):
