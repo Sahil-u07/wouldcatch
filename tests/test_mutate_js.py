@@ -124,3 +124,8 @@ def test_modulo_and_exponent():
 def test_ternary_condition_is_negated():
     got = muts("const fee = isPrime ? 0 : 5;\n")
     assert (1, "isPrime", "!(isPrime)") in got
+
+
+def test_unary_minus_is_dropped():
+    got = muts("const delta = -step;\n")
+    assert (1, "-step", "step") in got
