@@ -113,3 +113,8 @@ def test_any_all_swap():
     got = muts("ok = any(xs)\nfine = all(ys)\n")
     assert (1, "any", "all") in got
     assert (2, "all", "any") in got
+
+
+def test_conditional_expression_test_is_negated():
+    got = muts("fee = 0 if is_member else 5\n")
+    assert (1, "is_member", "not (is_member)") in got
