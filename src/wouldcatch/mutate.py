@@ -26,6 +26,7 @@ BINARY = {ast.Add: (["+"], "-"), ast.Sub: (["-"], "+"), ast.Mult: (["*"], "/"), 
 BOOL = {ast.And: (["and"], "or"), ast.Or: (["or"], "and")}
 SWAP_CALL = {"min": "max", "max": "min", "any": "all", "all": "any"}
 SWAP_METHOD = {"startswith": "endswith", "endswith": "startswith"}
+SWAP_MATH = {"floor": "ceil", "ceil": "floor"}  # only as math.floor / math.ceil
 
 
 @dataclass
@@ -142,6 +143,11 @@ def find_mutants(path, text, lines):
                 and node.func.attr in SWAP_METHOD:
             end = _span(off, node.func)[1]  # the method name is the last thing in `x.name`
             add(end - len(node.func.attr), end, SWAP_METHOD[node.func.attr])
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
+                and node.func.attr in SWAP_MATH \
+                and isinstance(node.func.value, ast.Name) and node.func.value.id == "math":
+            end = _span(off, node.func)[1]
+            add(end - len(node.func.attr), end, SWAP_MATH[node.func.attr])
         elif isinstance(node, ast.Break):
             add(*_span(off, node), "continue")
         elif isinstance(node, ast.Continue):
