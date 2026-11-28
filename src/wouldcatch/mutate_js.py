@@ -18,7 +18,8 @@ BINARY = {
     "&&": "||", "||": "&&",
 }
 AUGMENTED = {"+=": "-=", "-=": "+=", "*=": "/=", "/=": "*=", "%=": "*=", "**=": "*="}
-SWAP_CALL = {"min": "max", "max": "min", "floor": "ceil", "ceil": "floor"}
+SWAP_CALL = {"min": "max", "max": "min", "floor": "ceil", "ceil": "floor"}  # on Math only
+SWAP_METHOD = {"some": "every", "every": "some", "startsWith": "endsWith", "endsWith": "startsWith"}
 LOOPS = {"for_statement", "for_in_statement", "while_statement", "do_statement"}
 # A `break` directly inside one of these is not a loop exit (or has no loop at all).
 NOT_A_LOOP = {"switch_statement", "function_declaration", "function_expression", "arrow_function",
@@ -124,6 +125,10 @@ def find_mutants(path, text, lines):
                     name = data[prop.start_byte:prop.end_byte].decode()
                     if name in SWAP_CALL:
                         add(prop, SWAP_CALL[name])
+                elif prop is not None and prop.type == "property_identifier":
+                    name = data[prop.start_byte:prop.end_byte].decode()
+                    if name in SWAP_METHOD:
+                        add(prop, SWAP_METHOD[name])
         elif kind in ("break_statement", "continue_statement"):
             # Only unlabeled ones in a real loop: `continue` inside a switch is a syntax error.
             if node.named_child_count == 0 and _in_loop(node):
