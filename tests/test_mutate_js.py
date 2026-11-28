@@ -136,3 +136,10 @@ def test_math_floor_ceil_swap():
     assert (1, "ceil", "floor") in got
     assert (2, "floor", "ceil") in got
     assert not any(line == 3 and orig == "floor" for line, orig, _ in got)
+
+
+def test_some_every_and_starts_ends_with_swap():
+    got = muts("const ok = items.some(isBad);\nconst all = xs.every(Boolean);\nif (name.startsWith('test')) f();\n")
+    assert (1, "some", "every") in got
+    assert (2, "every", "some") in got
+    assert (3, "startsWith", "endsWith") in got
