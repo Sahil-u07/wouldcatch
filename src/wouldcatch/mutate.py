@@ -25,6 +25,7 @@ BINARY = {ast.Add: (["+"], "-"), ast.Sub: (["-"], "+"), ast.Mult: (["*"], "/"), 
           ast.FloorDiv: (["//"], "/"), ast.Mod: (["%"], "*"), ast.Pow: (["**"], "*")}
 BOOL = {ast.And: (["and"], "or"), ast.Or: (["or"], "and")}
 SWAP_CALL = {"min": "max", "max": "min", "any": "all", "all": "any"}
+SWAP_METHOD = {"startswith": "endswith", "endswith": "startswith"}
 
 
 @dataclass
@@ -137,6 +138,10 @@ def find_mutants(path, text, lines):
                 add(*_span(off, node.value), "None")
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in SWAP_CALL:
             add(*_span(off, node.func), SWAP_CALL[node.func.id])
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
+                and node.func.attr in SWAP_METHOD:
+            end = _span(off, node.func)[1]  # the method name is the last thing in `x.name`
+            add(end - len(node.func.attr), end, SWAP_METHOD[node.func.attr])
         elif isinstance(node, ast.Break):
             add(*_span(off, node), "continue")
         elif isinstance(node, ast.Continue):

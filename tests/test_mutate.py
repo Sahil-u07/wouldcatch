@@ -123,3 +123,12 @@ def test_conditional_expression_test_is_negated():
 def test_unary_minus_is_dropped():
     got = muts("delta = -step\n")
     assert (1, "-step", "step") in got
+
+
+def test_startswith_endswith_swap():
+    src = "if name.startswith('test_'):\n    pass\nok = path.endswith('.py')\n"
+    got = muts(src)
+    assert (1, "startswith", "endswith") in got
+    assert (3, "endswith", "startswith") in got
+    (m,) = [m for m in find_mutants("x.py", src, {1}) if m.original == "startswith"]
+    assert m.apply(src).startswith("if name.endswith('test_'):")
