@@ -107,3 +107,9 @@ def test_floor_div_mod_and_pow():
 def test_string_formatting_percent_is_not_arithmetic():
     got = muts('a = "%s items" % n\nb = f"{x}" % n\n')
     assert not any(orig == "%" for _, orig, _ in got)
+
+
+def test_any_all_swap():
+    got = muts("ok = any(xs)\nfine = all(ys)\n")
+    assert (1, "any", "all") in got
+    assert (2, "all", "any") in got
