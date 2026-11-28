@@ -138,11 +138,12 @@ One change at a time, only on lines in your diff. Test files are never mutated.
 | Arithmetic | `+` -> `-`, `*` -> `/`, `//` -> `/`, `%` -> `*`, `**` -> `*` | `+` -> `-`, `*` -> `/`, `%` -> `*`, `**` -> `*` | the actual computed value |
 | Assignment | `+=` -> `-=` | `+=` -> `-=` | running totals |
 | Logic | `and` -> `or`, `not x` -> `x` | `&&` -> `\|\|`, `!x` -> `x` | each side of a condition |
+| Sign | `-x` -> `x` | `-x` -> `x` | negative values and directions |
 | Constants | `True` -> `False`, `100` -> `101` | `true` -> `false`, `100` -> `101` | exact values and limits |
 | Returns | `return x` -> `return None` | `return x` -> `return undefined` (JS only) | the return value at all |
-| Calls | `max(a, b)` -> `min(a, b)` | `Math.max` -> `Math.min` | which of two values wins |
+| Calls | `max` -> `min`, `any` -> `all`, `math.floor` -> `math.ceil`, `.startswith` -> `.endswith` | `Math.max` -> `Math.min`, `Math.floor` -> `Math.ceil`, `.some` -> `.every`, `.startsWith` -> `.endsWith` | which of two values or rules wins |
 | Loops | `break` -> `continue` | `break` -> `continue` | how a loop ends early |
-| Branches | `if cond:` -> `if not (cond):` | `if (cond)` -> `if (!(cond))` | both paths of an `if` or `while` |
+| Branches | `if cond:` -> `if not (cond):`, `a if c else b` -> `a if not (c) else b` | `if (cond)` -> `if (!(cond))`, `c ? a : b` -> `!(c) ? a : b` | both paths of an `if`, `while` or conditional expression |
 
 Code is read with a real parser (Python's own `ast` and tokenizer, tree-sitter for JS/TS), so an operator inside a string, comment, regex, template literal, type annotation, generic or JSX tag is never touched. Every mutant is re-parsed before it's tried, and ones that would be syntax errors are dropped.
 
