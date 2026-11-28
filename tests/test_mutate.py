@@ -132,3 +132,10 @@ def test_startswith_endswith_swap():
     assert (3, "endswith", "startswith") in got
     (m,) = [m for m in find_mutants("x.py", src, {1}) if m.original == "startswith"]
     assert m.apply(src).startswith("if name.endswith('test_'):")
+
+
+def test_math_floor_ceil_swap_only_on_math():
+    got = muts("pages = math.ceil(n / size)\nx = math.floor(y)\nz = other.floor(y)\n")
+    assert (1, "ceil", "floor") in got
+    assert (2, "floor", "ceil") in got
+    assert not any(line == 3 and orig == "floor" for line, orig, _ in got)
