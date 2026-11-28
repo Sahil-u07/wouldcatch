@@ -24,7 +24,7 @@ COMPARE = {
 BINARY = {ast.Add: (["+"], "-"), ast.Sub: (["-"], "+"), ast.Mult: (["*"], "/"), ast.Div: (["/"], "*"),
           ast.FloorDiv: (["//"], "/"), ast.Mod: (["%"], "*"), ast.Pow: (["**"], "*")}
 BOOL = {ast.And: (["and"], "or"), ast.Or: (["or"], "and")}
-SWAP_CALL = {"min": "max", "max": "min"}
+SWAP_CALL = {"min": "max", "max": "min", "any": "all", "all": "any"}
 
 
 @dataclass
