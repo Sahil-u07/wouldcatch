@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New mutations in Python: `any` <-> `all`, `math.floor` <-> `math.ceil`, `.startswith` <-> `.endswith`, `-x` -> `x`, and the test of a conditional expression (`a if c else b`) is negated.
+- New mutations in JavaScript and TypeScript: `Math.floor` <-> `Math.ceil`, `.some` <-> `.every`, `.startsWith` <-> `.endsWith`, `-x` -> `x`, and the condition of a ternary is negated.
+
 ## 0.3.1
 
 - New mutations: `//` -> `/`, `%` -> `*`, `**` -> `*` in Python (string formatting with `%` is left alone), `%` -> `*` and `**` -> `*` in JavaScript and TypeScript, plus their `%=` and `**=` forms.
