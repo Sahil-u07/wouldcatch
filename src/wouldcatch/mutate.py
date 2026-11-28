@@ -141,7 +141,7 @@ def find_mutants(path, text, lines):
             add(*_span(off, node), "continue")
         elif isinstance(node, ast.Continue):
             add(*_span(off, node), "break")
-        elif isinstance(node, (ast.If, ast.While)):
+        elif isinstance(node, (ast.If, ast.While, ast.IfExp)):
             a, b = _span(off, node.test)
             add(a, b, f"not ({text[a:b]})")
 
