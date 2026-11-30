@@ -139,3 +139,9 @@ def test_math_floor_ceil_swap_only_on_math():
     assert (1, "ceil", "floor") in got
     assert (2, "floor", "ceil") in got
     assert not any(line == 3 and orig == "floor" for line, orig, _ in got)
+
+
+def test_lower_upper_swap():
+    got = muts("key = name.lower()\nshout = msg.upper()\n")
+    assert (1, "lower", "upper") in got
+    assert (2, "upper", "lower") in got
