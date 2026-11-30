@@ -25,7 +25,7 @@ BINARY = {ast.Add: (["+"], "-"), ast.Sub: (["-"], "+"), ast.Mult: (["*"], "/"), 
           ast.FloorDiv: (["//"], "/"), ast.Mod: (["%"], "*"), ast.Pow: (["**"], "*")}
 BOOL = {ast.And: (["and"], "or"), ast.Or: (["or"], "and")}
 SWAP_CALL = {"min": "max", "max": "min", "any": "all", "all": "any"}
-SWAP_METHOD = {"startswith": "endswith", "endswith": "startswith"}
+SWAP_METHOD = {"startswith": "endswith", "endswith": "startswith", "lower": "upper", "upper": "lower"}
 SWAP_MATH = {"floor": "ceil", "ceil": "floor"}  # only as math.floor / math.ceil
 
 
