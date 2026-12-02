@@ -14,13 +14,15 @@ TYPED = {".ts", ".tsx", ".mts", ".cts"}
 BINARY = {
     "===": "!==", "!==": "===", "==": "!=", "!=": "==",
     "<": "<=", "<=": "<", ">": ">=", ">=": ">",
-    "+": "-", "-": "+", "*": "/", "/": "*", "%": "*", "**": "*",
+    "+": "-", "-": "+", "*": "/", "/": "*", "%": "*", "**": "*", "<<": ">>", ">>": "<<",
     "&&": "||", "||": "&&",
 }
 AUGMENTED = {"+=": "-=", "-=": "+=", "*=": "/=", "/=": "*=", "%=": "*=", "**=": "*="}
 SWAP_CALL = {"min": "max", "max": "min", "floor": "ceil", "ceil": "floor"}  # on Math only
 SWAP_METHOD = {"some": "every", "every": "some", "startsWith": "endsWith", "endsWith": "startsWith",
-               "toLowerCase": "toUpperCase", "toUpperCase": "toLowerCase"}
+               "toLowerCase": "toUpperCase", "toUpperCase": "toLowerCase", "indexOf": "lastIndexOf",
+               "lastIndexOf": "indexOf", "trimStart": "trimEnd", "trimEnd": "trimStart",
+               "padStart": "padEnd", "padEnd": "padStart"}
 LOOPS = {"for_statement", "for_in_statement", "while_statement", "do_statement"}
 # A `break` directly inside one of these is not a loop exit (or has no loop at all).
 NOT_A_LOOP = {"switch_statement", "function_declaration", "function_expression", "arrow_function",
@@ -126,6 +128,10 @@ def find_mutants(path, text, lines):
                     name = data[prop.start_byte:prop.end_byte].decode()
                     if name in SWAP_CALL:
                         add(prop, SWAP_CALL[name])
+                    args = node.child_by_field_name("arguments")
+                    if name == "abs" and args is not None and args.named_child_count == 1:
+                        arg = args.named_children[0]
+                        add(node, f"({text[char(arg.start_byte):char(arg.end_byte)]})")
                 elif prop is not None and prop.type == "property_identifier":
                     name = data[prop.start_byte:prop.end_byte].decode()
                     if name in SWAP_METHOD:
