@@ -28,7 +28,12 @@ BOOL = {ast.And: (["and"], "or"), ast.Or: (["or"], "and")}
 SWAP_CALL = {"min": "max", "max": "min", "any": "all", "all": "any"}
 SWAP_METHOD = {"startswith": "endswith", "endswith": "startswith", "lower": "upper", "upper": "lower",
                "lstrip": "rstrip", "rstrip": "lstrip", "find": "rfind", "rfind": "find",
-               "index": "rindex", "rindex": "index", "ljust": "rjust", "rjust": "ljust"}
+               "index": "rindex", "rindex": "index", "ljust": "rjust", "rjust": "ljust",
+               "partition": "rpartition", "rpartition": "partition",
+               "removeprefix": "removesuffix", "removesuffix": "removeprefix",
+               "bisect_left": "bisect_right", "bisect_right": "bisect_left",
+               "basename": "dirname", "dirname": "basename",
+               "appendleft": "append", "popleft": "pop"}  # deque ends; one way, since lists have no appendleft
 SWAP_MATH = {"floor": "ceil", "ceil": "floor"}  # only as math.floor / math.ceil
 
 
