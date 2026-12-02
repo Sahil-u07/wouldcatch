@@ -22,10 +22,13 @@ COMPARE = {
     ast.In: (["in"], "not in"), ast.NotIn: (["not", "in"], "in"),
 }
 BINARY = {ast.Add: (["+"], "-"), ast.Sub: (["-"], "+"), ast.Mult: (["*"], "/"), ast.Div: (["/"], "*"),
-          ast.FloorDiv: (["//"], "/"), ast.Mod: (["%"], "*"), ast.Pow: (["**"], "*")}
+          ast.FloorDiv: (["//"], "/"), ast.Mod: (["%"], "*"), ast.Pow: (["**"], "*"),
+          ast.LShift: (["<<"], ">>"), ast.RShift: ([">>"], "<<")}
 BOOL = {ast.And: (["and"], "or"), ast.Or: (["or"], "and")}
 SWAP_CALL = {"min": "max", "max": "min", "any": "all", "all": "any"}
-SWAP_METHOD = {"startswith": "endswith", "endswith": "startswith", "lower": "upper", "upper": "lower"}
+SWAP_METHOD = {"startswith": "endswith", "endswith": "startswith", "lower": "upper", "upper": "lower",
+               "lstrip": "rstrip", "rstrip": "lstrip", "find": "rfind", "rfind": "find",
+               "index": "rindex", "rindex": "index", "ljust": "rjust", "rjust": "ljust"}
 SWAP_MATH = {"floor": "ceil", "ceil": "floor"}  # only as math.floor / math.ceil
 
 
@@ -139,6 +142,10 @@ def find_mutants(path, text, lines):
                 add(*_span(off, node.value), "None")
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in SWAP_CALL:
             add(*_span(off, node.func), SWAP_CALL[node.func.id])
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "abs" \
+                and len(node.args) == 1 and not node.keywords:
+            a, b = _span(off, node.args[0])
+            add(*_span(off, node), f"({text[a:b]})")
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
                 and node.func.attr in SWAP_METHOD:
             end = _span(off, node.func)[1]  # the method name is the last thing in `x.name`
