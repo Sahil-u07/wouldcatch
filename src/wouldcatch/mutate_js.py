@@ -19,7 +19,8 @@ BINARY = {
 }
 AUGMENTED = {"+=": "-=", "-=": "+=", "*=": "/=", "/=": "*=", "%=": "*=", "**=": "*="}
 SWAP_CALL = {"min": "max", "max": "min", "floor": "ceil", "ceil": "floor"}  # on Math only
-SWAP_METHOD = {"some": "every", "every": "some", "startsWith": "endsWith", "endsWith": "startsWith"}
+SWAP_METHOD = {"some": "every", "every": "some", "startsWith": "endsWith", "endsWith": "startsWith",
+               "toLowerCase": "toUpperCase", "toUpperCase": "toLowerCase"}
 LOOPS = {"for_statement", "for_in_statement", "while_statement", "do_statement"}
 # A `break` directly inside one of these is not a loop exit (or has no loop at all).
 NOT_A_LOOP = {"switch_statement", "function_declaration", "function_expression", "arrow_function",
