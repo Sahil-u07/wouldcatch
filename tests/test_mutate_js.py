@@ -143,3 +143,9 @@ def test_some_every_and_starts_ends_with_swap():
     assert (1, "some", "every") in got
     assert (2, "every", "some") in got
     assert (3, "startsWith", "endsWith") in got
+
+
+def test_lower_upper_swap():
+    got = muts("const a = name.toLowerCase();\nconst b = name.toUpperCase();\n")
+    assert (1, "toLowerCase", "toUpperCase") in got
+    assert (2, "toUpperCase", "toLowerCase") in got
